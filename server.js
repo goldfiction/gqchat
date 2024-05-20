@@ -23,12 +23,25 @@ app.post('/post', (req, res) => {
     var date = new Date;
     var minutes = date.getMinutes();
     var hour = date.getHours();
+    var role = config.users[req.body.username];
 
     fs.appendFile('chatlogserver.log', "["+hour+":"+minutes+"]["+req.body.username+"]: "+req.body.say+"\r\n", function (err) {
         if (err) throw err;
         res.status(200).send("OK");
         //console.log('Saved!');
     });
+});
+
+app.post('/delete',(req,res)=>{
+    var role = config.users[req.body.username];
+    if (role=="admin") {
+        fs.writeFile('chatlogserver.log', '', function (e, r) {
+            console.log('done');
+            res.send('done');
+        });
+    }else{
+        res.status(404).send("permission denied");
+    }
 });
 
 app.get('/', (req, res) => {

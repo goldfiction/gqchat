@@ -1,0 +1,3 @@
+#!/bin/sh
+alias chatlog="node chat.js read"
+alias say="node chat.js say $1"
