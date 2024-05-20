@@ -12,7 +12,7 @@ var lines;
 app.use(express.json());
 
 app.get('/read',(req,res)=>{
-    lines=parseInt(req.query.lines||1);
+    lines=parseInt(req.query.lines||10);
     exec("tail -n "+lines+" chatlogserver.log",  (error, stdout, stderr) => {
         res.status(200).send(stdout);
     })

@@ -9,7 +9,7 @@ if(process.argv[2].trim()=="read"){
     try{
         lines=parseInt(process.argv[3].trim())
     }catch(e){
-        lines=1;
+        lines=10;
     }
     needle.get(config.client.server+"/read?lines="+lines, function(error, response) {
         //console.log(error)
