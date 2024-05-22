@@ -1,3 +1,5 @@
+const process = require('process')
+process.chdir(__dirname)
 var needle = require('needle');
 var ini=require('ini');
 var fs=require('fs');
@@ -10,7 +12,7 @@ if(process.argv[2].trim()=="read"){
     try{
         lines=parseInt(process.argv[3].trim())
     }catch(e){
-        lines=10;
+        lines=config.client.lines||10;
     }
     needle.get(config.client.server+"/read?lines="+lines, function(error, response) {
         //console.log(error)
@@ -21,6 +23,24 @@ if(process.argv[2].trim()=="read"){
     var say="";
     try {
         say = process.argv[3].trim()
+
+        var data = {
+            username: config.client.username,
+            chatroom: config.client.chatroom,
+            country: config.client.country,
+            say:say
+        };
+        needle.post(config.client.server + "/post", data, {json:true}, function (error, response) {
+            if (error)
+                console.log(error);
+            console.log(response.body);
+        });
+    }
+    catch(e){}
+
+}  else if (process.argv[2].trim()=="file"){
+    try {
+        var say=fs.readFileSync(process.argv[3].trim());
 
         var data = {
             username: config.client.username,

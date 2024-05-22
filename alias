@@ -1,3 +1,4 @@
 #!/bin/sh
-alias chatlog="node chat.js read"
-alias say="node chat.js say $1"
+export chatjs_path=$(pwd)
+alias chatlog="node $chatjs_path/chat.js read"
+alias say="node $chatjs_path/chat.js say $1"
